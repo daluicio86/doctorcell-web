@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/generateSeoPages.mjs && vite --host 127.0.0.1 --port 5173",
+    "dev": "node scripts/generateSeoPages.mjs && node scripts/dev.mjs",
+    "verify:dev": "node scripts/generateSeoPages.mjs && node scripts/dev.mjs --verify",
     "build": "node scripts/generateSeoPages.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir .prerender && node scripts/generateStaticRoutes.mjs",
     "release": "npm run build && node scripts/packageDist.mjs",
     "seo:generate": "node scripts/generateSeoPages.mjs",

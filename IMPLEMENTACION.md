@@ -11,7 +11,7 @@ Ya estaban implementados el retiro de la rifa, la redirección 301 de `/terminos
 ## Cambios y descripción de las secciones
 
 - Portada: titular centrado en pantalla rota; CTAs de WhatsApp, agendamiento y precios juntos. Acceso flotante de WhatsApp en móvil y escritorio. Bloque de confianza cuando no hay promoción vigente. CTA final de reparación.
-- Cotizador: portada y `/cotizar/`; equipo, marca, modelo con sugerencias, reparación, descripción, sucursal opcional y datos de contacto. Validación accesible, consentimiento, enlaces legales, registro duradero e idempotente y confirmación visible antes de continuar por WhatsApp. Las nuevas consultas se guardan con `status: nuevo` y fecha.
+- Cotizador: portada y `/cotizar/`; nombre, WhatsApp, falla y consentimiento son obligatorios. Tipo de equipo, marca, modelo con sugerencias, descripción, sucursal y foto son opcionales y se agrupan en un panel plegable. Mantiene validación accesible, registro duradero e idempotente y confirmación antes de continuar por WhatsApp. Las nuevas consultas se guardan con `status: nuevo` y fecha.
 - Foto opcional: selección local de JPG/PNG/WebP de hasta 5 MB. No se sube, previsualiza ni adjunta automáticamente. El texto explica que el cliente debe adjuntarla en WhatsApp. No hay almacenamiento público de imágenes personales.
 - Precios: tabla en la portada y `/precios/`, filtros por marca/modelo/reparación, tiempo, repuesto, garantía y CTA. Sin tarifas verificadas se muestra “Solicitar cotización”. No se tomaron los valores antiguos genéricos del proyecto como tarifas aprobadas por modelo.
 - Confianza: seis pasos del servicio; componentes para testimonios con fuente y casos reales antes/después. Ambos permanecen ocultos si faltan registros verificados. Se conservan las ilustraciones del proceso identificadas como ilustrativas.
@@ -31,7 +31,7 @@ Editar `src/data/conversionContent.js` y ejecutar `npm run build`.
 | --- | --- | --- |
 | Promociones | `promotions` | `enabled: true`, `startsAt` y `endsAt` ISO con `-05:00`, título, descripción y enlace. Se omiten promociones desactivadas, futuras, vencidas o sin fechas válidas. |
 | Tarifas | `publishedRepairPrices` | Añadir filas con id único, servicio de `repairTypes`, marca, modelo, min/max en USD, tiempo, repuesto, garantía y `verified: true`. Usar `*` para una fila general. Sin rango válido no se publica un valor. |
-| Testimonios | `verifiedTestimonials` | Nombre, texto real, sucursal, URL HTTPS de la fuente y `verified: true`. Contar con autorización cuando corresponda. |
+| Testimonios propios | `verifiedTestimonials` | Nombre, texto autorizado por el cliente, sucursal, URL HTTPS de la fuente y `verified: true`. Para reseñas de Google Maps no copiar ni guardar el texto; mostrarlas solo mediante Places API con atribución del autor y enlace directo a la reseña, según [sus políticas](https://developers.google.com/maps/documentation/places/web-service/policies). |
 | Casos reales | `repairCases` | id, `verified` y `authorized` verdaderos, dos fotos propias (`before`, `after`), equipo, falla, solución, tiempo del caso y garantía aplicada. No subir pantallas con datos del cliente. |
 | Locales | `branchMedia[slug]` | Dirección completa confirmada, `googleProfileUrl`, foto y alt. Imágenes en `public/images/social-proof/`. |
 | FAQ y textos legales | `faqItems`, `legalPages` | Aprobar condiciones antes de quitar el marcador de borrador. Cambiar `draft` a `false` solo al aprobar; el build permite entonces indexación e inclusión en sitemap. |
@@ -75,7 +75,7 @@ Los nuevos eventos no incluyen nombre, teléfono, descripción, foto ni referenc
 1. Tarifas reales por modelo, tiempos orientativos, clase de repuesto y garantía por servicio.
 2. Razón social, identificación, domicilio legal, plazos de conservación, proveedores y textos aprobados de privacidad/términos/garantía; validar envíos, diagnóstico no reparable, respaldo, tarjetas, transferencias y demás pagos.
 3. Fotos reales de locales y casos antes/después autorizados, testimonios con fuente, puntuación y cantidad verificadas de reseñas.
-4. URLs exactas de perfiles Google de cada sede, numeración completa de los locales y coordenadas verificadas. Los enlaces actuales son búsquedas en Maps, no Place IDs confirmados.
+4. URLs/Place IDs exactos de perfiles Google de cada sede, numeración completa de los locales y coordenadas verificadas. Los enlaces actuales son búsquedas en Maps, no Place IDs confirmados. Para mostrar reseñas de Google en la web se requiere Places API, atribución de autor y enlace individual a la reseña; no guardar extractos estáticos.
 5. Disponibilidad y garantía del inventario por sucursal. Se conservan categorías con productos existentes; pantallas, baterías y protectores pueden añadirse con fichas/fotos reales, sin inventar stock.
 6. IDs reales de analítica y acceso a Search Console para inspeccionar las URLs publicadas. Configuración y prueba del proveedor de seguimiento con verificación de contacto.
 7. Revisar las afirmaciones comerciales anteriores conservadas, incluidas experiencia, catálogo y campaña de entrega. No se añadieron reseñas, cifras, certificaciones ni promesas nuevas.

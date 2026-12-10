@@ -40,7 +40,7 @@ export default function BranchDetail({ branch }) {
         <h2>Otras sucursales</h2><nav className="content-links" aria-label="Otras sucursales">{branches.filter((item) => item.slug !== branch.slug).map((item) => <a key={item.slug} href={`/sucursales/${item.slug}/`}>{item.name}</a>)}</nav>
       </div>
       <div className="branch-detail-map">
-        <iframe title={`Mapa de ${branch.name}`} src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe title={`Mapa de ${branch.name}`} src={`https://www.google.com/maps?q=${branch.latitude},${branch.longitude}&z=17&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         {media.photo && <figure><img src={media.photo} alt={media.alt || `Local de ${branch.name}`} width="900" height="600" loading="lazy" /></figure>}
       </div>
     </section>

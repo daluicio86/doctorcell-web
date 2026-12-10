@@ -54,9 +54,6 @@ export default function QuoteFinder() {
     if (form.name.trim().length < 2) invalid.name = "Escribe tu nombre (al menos 2 caracteres).";
     if (!isValidWhatsAppPhone(form.phone)) invalid.phone = "Ingresa un celular de Ecuador (09XXXXXXXX) o un número internacional con + y código de país.";
     if (!form.problem) invalid.problem = "Selecciona la falla de tu equipo.";
-    for (const [key, label] of [['device', 'el tipo de equipo'], ['brand', 'la marca'], ['model', 'el modelo'], ['detail', 'una descripción breve de la falla']]) {
-      if (!form[key].trim()) invalid[key] = `Indica ${label}.`;
-    }
     if (!form.consent) invalid.consent = "Necesitamos tu autorización para guardar la consulta y contactarte.";
     setErrors(invalid);
     if (Object.keys(invalid).length) {
@@ -75,14 +72,16 @@ export default function QuoteFinder() {
     setSaving(true);
     try {
       const { caseId } = await captureQuoteLead(payload, requestRef.current.id);
+      const equipment = [payload.brand, payload.model].filter(Boolean).join(" ");
       const message = [
         `Hola DoctorCell Quito, registré mi consulta ${caseId} y quiero cotizar una reparación.`,
         `Nombre: ${payload.name}.`, `WhatsApp: ${payload.contact}.`, `Problema: ${payload.problem}.`,
-        `Equipo: ${[payload.brand, payload.model].filter(Boolean).join(" ") || "por confirmar"}.`,
-        `Tipo de equipo: ${payload.device}. Detalle: ${payload.detail}.`,
+        equipment ? `Equipo: ${equipment}.` : "",
+        payload.device ? `Tipo de equipo: ${payload.device}.` : "",
+        payload.detail ? `Detalle: ${payload.detail}.` : "",
         `Sucursal preferida: ${payload.location || "ayúdenme a elegir"}.`,
         "¿Me ayudan con una orientación preliminar de valor y tiempo?"
-      ].join(" ");
+      ].filter(Boolean).join(" ");
       const href = whatsappUrl(message);
       setSaved({ caseId, href });
       try {
@@ -120,20 +119,21 @@ export default function QuoteFinder() {
         <small>Puedes enviar la foto de tu equipo directamente en el chat.</small>
       </div> : <form className="quote-form" noValidate onSubmit={submit}>
         <fieldset className="quote-fields" aria-label="Datos para tu consulta" disabled={saving}>
-          <label><span>Tu nombre</span><input {...fieldProps("name")} autoComplete="name" required minLength={2} maxLength={100} value={form.name} onChange={update("name")} placeholder="Tu nombre" />{fieldError("name")}</label>
-          <label><span>Tu WhatsApp</span><input {...fieldProps("phone")} type="tel" autoComplete="tel" required maxLength={30} value={form.phone} onChange={update("phone")} placeholder="09 9999 9999" />{fieldError("phone")}</label>
-          <label><span>Tipo de equipo</span><select {...fieldProps('device')} required value={form.device} onChange={update('device')}><option value="">Selecciona tu equipo</option>{deviceTypes.map((item) => <option key={item}>{item}</option>)}</select>{fieldError('device')}</label>
-          <label className="quote-problem"><span>¿Qué le pasa a tu equipo?</span><select {...fieldProps("problem")} required value={form.problem} onChange={update("problem")}><option value="">Selecciona la falla</option>{repairTypes.map((title) => <option key={title}>{title}</option>)}</select>{fieldError("problem")}</label>
-          <div className="quote-optional">
+          <label><span>Tu nombre *</span><input {...fieldProps("name")} autoComplete="name" required minLength={2} maxLength={100} value={form.name} onChange={update("name")} placeholder="Tu nombre" />{fieldError("name")}</label>
+          <label><span>Tu WhatsApp *</span><input {...fieldProps("phone")} type="tel" autoComplete="tel" required maxLength={30} value={form.phone} onChange={update("phone")} placeholder="09 9999 9999" />{fieldError("phone")}</label>
+          <label className="quote-problem"><span>¿Qué le pasa a tu equipo? *</span><select {...fieldProps("problem")} required value={form.problem} onChange={update("problem")}><option value="">Selecciona la falla</option>{repairTypes.map((title) => <option key={title}>{title}</option>)}</select>{fieldError("problem")}</label>
+          <details className="quote-optional">
+            <summary>Añadir datos opcionales para orientar mejor</summary>
             <div className="quote-optional-fields">
-              <label><span>Marca</span><select {...fieldProps('brand')} required value={form.brand} onChange={update("brand")}><option value="">Selecciona la marca</option>{brands.map((item) => <option key={item}>{item}</option>)}</select>{fieldError('brand')}</label>
-              <label><span>Modelo</span><input {...fieldProps('model')} required list="quote-models" value={form.model} maxLength={100} onChange={update("model")} placeholder="Ej. iPhone 11" />{fieldError('model')}<datalist id="quote-models">{modelSuggestions.map((item) => <option key={item} value={item} />)}</datalist></label>
-              <label className="quote-branch"><span>Sucursal preferida</span><select name="branch" value={form.branch} onChange={update("branch")}><option value="">Ayúdenme a elegir</option>{branches.map(({ name }) => <option key={name}>{name}</option>)}</select><button className="nearest-branch-button" type="button" onClick={selectNearestBranch}><LocateFixed size={17} /> Usar mi ubicación</button>{locationStatus && <small role="status">{locationStatus}</small>}</label>
+              <label><span>Tipo de equipo (opcional)</span><select {...fieldProps('device')} value={form.device} onChange={update('device')}><option value="">Selecciona tu equipo</option>{deviceTypes.map((item) => <option key={item}>{item}</option>)}</select></label>
+              <label><span>Marca (opcional)</span><select {...fieldProps('brand')} value={form.brand} onChange={update("brand")}><option value="">Selecciona la marca</option>{brands.map((item) => <option key={item}>{item}</option>)}</select></label>
+              <label><span>Modelo (opcional)</span><input {...fieldProps('model')} list="quote-models" value={form.model} maxLength={100} onChange={update("model")} placeholder="Ej. iPhone 11" /><datalist id="quote-models">{modelSuggestions.map((item) => <option key={item} value={item} />)}</datalist></label>
+              <label className="quote-branch"><span>Sucursal preferida (opcional)</span><select name="branch" value={form.branch} onChange={update("branch")}><option value="">Ayúdenme a elegir</option>{branches.map(({ name }) => <option key={name}>{name}</option>)}</select><button className="nearest-branch-button" type="button" onClick={selectNearestBranch}><LocateFixed size={17} /> Usar mi ubicación</button>{locationStatus && <small role="status">{locationStatus}</small>}</label>
+              <label className="quote-problem"><span>Descripción breve (opcional)</span><textarea {...fieldProps('detail')} maxLength={500} rows={3} value={form.detail} onChange={update('detail')} placeholder="Desde cuándo ocurre, síntomas y antecedentes" /></label>
+              <label className="quote-problem"><span>Foto opcional (JPG, PNG o WebP, máximo 5 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="quote-photo-note" onChange={(event) => { const file = event.target.files?.[0]; setPhoto(null); setPhotoError(''); if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) { setPhotoError('Selecciona JPG, PNG o WebP de hasta 5 MB.'); event.target.value = ''; return; } setPhoto(file.name); }} /><small id="quote-photo-note">La foto no se sube ni se envía con el formulario. Adjunta el archivo manualmente al continuar en WhatsApp.</small>{photo && <small>Seleccionada: {photo}</small>}{photoError && <small role="alert">{photoError}</small>}</label>
             </div>
-          </div>
-          <label className="quote-problem"><span>Descripción breve</span><textarea {...fieldProps('detail')} required maxLength={500} rows={3} value={form.detail} onChange={update('detail')} placeholder="Desde cuándo ocurre, síntomas y antecedentes" />{fieldError('detail')}</label>
-          <label className="quote-problem"><span>Foto opcional (JPG, PNG o WebP, máximo 5 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="quote-photo-note" onChange={(event) => { const file = event.target.files?.[0]; setPhoto(null); setPhotoError(''); if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) { setPhotoError('Selecciona JPG, PNG o WebP de hasta 5 MB.'); event.target.value = ''; return; } setPhoto(file.name); }} /><small id="quote-photo-note">La foto no se sube ni se envía con el formulario. Adjunta el archivo manualmente al continuar en WhatsApp.</small>{photo && <small>Seleccionada: {photo}</small>}{photoError && <small role="alert">{photoError}</small>}</label>
-          <label className="quote-consent"><input {...fieldProps("consent")} type="checkbox" required checked={form.consent} onChange={update("consent")} /><span>He leído la <a href="/politica-privacidad/" target="_blank" rel="noopener noreferrer">política de privacidad</a> y autorizo guardar mis datos y contactarme para gestionar esta consulta, incluidos sus seguimientos. Consulta los <a href="/terminos-y-condiciones/" target="_blank" rel="noopener noreferrer">términos del servicio</a>.</span></label>
+          </details>
+          <label className="quote-consent"><input {...fieldProps("consent")} type="checkbox" required checked={form.consent} onChange={update("consent")} /><span>Autorizo guardar mis datos y contactarme para gestionar esta consulta y sus seguimientos. Revisa la <a href="/politica-privacidad/" target="_blank" rel="noopener noreferrer">política de privacidad (borrador)</a> y los <a href="/terminos-y-condiciones/" target="_blank" rel="noopener noreferrer">términos del servicio (borrador)</a>.</span></label>
           {fieldError("consent")}
         </fieldset>
         {errors.submit && <p className="quote-submit-error" role="alert">{errors.submit}</p>}

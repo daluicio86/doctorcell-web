@@ -25,12 +25,38 @@ export function priceLabel(row) {
     ? `$${row.min}–$${row.max} USD` : 'Solicitar cotización';
 }
 
-export const verifiedTestimonials = [];
-// { name, text, branch, sourceUrl: 'https://...', verified: true }
+export const verifiedTestimonials = [
+  {
+    name: 'José Jaramillo', branch: 'Sucursal Prensa', branchSlug: 'matriz-prensa-rio-arajuno', rating: 5,
+    text: 'Excelente atención, muy amables y profesionales. Me ayudaron con el equipo…',
+    sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Prensa+y+Rio+Arajuno/@-0.1433191,-78.4919916,17z/data=!3m1!4b1!4m6!3m5!1s0x91d5854c74efc6ff:0xae0ea2186ba9fe7d!8m2!3d-0.1433191!4d-78.4919916!16s%2Fg%2F11dxbr6r6v',
+    verified: true
+  },
+  {
+    name: 'Fexlaw Celular22', branch: 'Sucursal Colón', branchSlug: 'colon-juan-leon-mera', rating: 5,
+    text: 'mi telefono se me mojo y crei que no tenia solucion pero aqui me ayudaron a recuperarlo…',
+    sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Colon+y+Juan+Leon+Mera/@-0.2006493,-78.4903776,17z/data=!3m1!4b1!4m6!3m5!1s0x91d59a6cc3952b0d:0xd61ac609a9715d0c!8m2!3d-0.2006493!4d-78.4903776!16s%2Fg%2F11f2rf38gb',
+    verified: true
+  },
+  {
+    name: 'Iraldo Arévalo Delfín', branch: 'Sucursal Shyris', branchSlug: 'shyris-tomas-de-berlanga', rating: 5,
+    text: 'Pensé que había perdido mi teléfono pero me lo arreglaron perfectamente en apenas unas horas…',
+    sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Shyris/@-0.1648464,-78.4791122,17z/data=!3m1!4b1!4m6!3m5!1s0x91d59b8af5d162a5:0x566023660a50dad0!8m2!3d-0.1648464!4d-78.4791122!16s%2Fg%2F11ldyqqzp4',
+    verified: true
+  },
+  {
+    name: 'Nery Altamirano', branch: 'Sucursal Vaca de Castro', branchSlug: 'prensa-vaca-de-castro', rating: 5,
+    text: 'Tienen mucha variedad de productos y reparan bien los celulares',
+    sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Vaca+de+Castro/@-0.1290939,-78.4937867,17z/data=!3m1!4b1!4m6!3m5!1s0x91d58547daa8e921:0x3057a0c050b314b!8m2!3d-0.1290939!4d-78.4937867!16s%2Fg%2F11vkdzdy_c',
+    verified: true
+  }
+];
 export const repairCases = [];
 // { id, verified: true, authorized: true, before, after, device, fault,
 // solution, estimatedTime, warranty }. before/after: fotos propias en /images/social-proof/.
-export const branchMedia = {};
+export const branchMedia = Object.fromEntries(verifiedTestimonials
+  .filter((item) => item.branchSlug && item.sourceUrl)
+  .map(({ branchSlug, sourceUrl }) => [branchSlug, { googleProfileUrl: sourceUrl }]));
 // Por slug: { photo: '/images/social-proof/local.webp', alt, fullAddress,
 // googleProfileUrl }. No usar coordenadas o numeraciones sin validación.
 

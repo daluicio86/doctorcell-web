@@ -195,10 +195,10 @@ export const galleryItems = [];
 export const googleReviewSummary = null;
 
 export const branches = [
-  { slug: "matriz-prensa-rio-arajuno", name: "Sucursal Prensa", address: "Prensa y Río Arajuno", reference: "Sector Av. de la Prensa", latitude: -0.1512, longitude: -78.4925, hours: contactInfo.hours, icon: MapPin },
-  { slug: "colon-juan-leon-mera", name: "Sucursal Colón", address: "Colón y Juan León Mera", reference: "Sector La Mariscal", latitude: -0.20092, longitude: -78.49, hours: contactInfo.hours, icon: MapPin },
-  { slug: "shyris-tomas-de-berlanga", name: "Sucursal Shyris", address: "Shyris y Tomás de Berlanga", reference: "Sector Parque La Carolina", latitude: -0.16447, longitude: -78.47986, hours: contactInfo.hours, icon: MapPin },
-  { slug: "prensa-vaca-de-castro", name: "Sucursal Vaca de Castro", address: "Prensa y Vaca de Castro", reference: "Norte de Quito", latitude: -0.12932, longitude: -78.4941, hours: contactInfo.hours, icon: MapPin }
+  { slug: "matriz-prensa-rio-arajuno", name: "Sucursal Prensa", address: "Prensa y Río Arajuno", reference: "Sector Av. de la Prensa", latitude: -0.1433191, longitude: -78.4919916, hours: contactInfo.hours, icon: MapPin },
+  { slug: "colon-juan-leon-mera", name: "Sucursal Colón", address: "Colón y Juan León Mera", reference: "Sector La Mariscal", latitude: -0.2006493, longitude: -78.4903776, hours: contactInfo.hours, icon: MapPin },
+  { slug: "shyris-tomas-de-berlanga", name: "Sucursal Shyris", address: "Shyris y Tomás de Berlanga", reference: "Sector Parque La Carolina", latitude: -0.1648464, longitude: -78.4791122, hours: contactInfo.hours, icon: MapPin },
+  { slug: "prensa-vaca-de-castro", name: "Sucursal Vaca de Castro", address: "Prensa y Vaca de Castro", reference: "Norte de Quito", latitude: -0.1290939, longitude: -78.4937867, hours: contactInfo.hours, icon: MapPin }
 ];
 
 export const quickStats = [

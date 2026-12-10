@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { branches, googleReviewSummary } from "../data/siteData.js";
+import { branchMedia } from "../data/conversionContent.js";
 import { mapsUrl } from "../utils/whatsapp.js";
 import SectionHeading from "./SectionHeading.jsx";
 import { VerifiedTestimonials } from './ConversionPages.jsx';
@@ -14,11 +15,11 @@ export default function Testimonials() {
       <VerifiedTestimonials />
       <div className="testimonial-track branch-review-links">
         {branches.map((branch) => (
-          <a key={branch.name} href={mapsUrl(`DoctorCell Quito ${branch.address} reseñas`)} target="_blank" rel="noopener noreferrer">
+          <a key={branch.name} href={branchMedia[branch.slug]?.googleProfileUrl || mapsUrl(`DoctorCell Quito ${branch.address} reseñas`)} target="_blank" rel="noopener noreferrer" aria-label={`Ver reseñas de ${branch.name} en Google Maps`}>
             <div className="stars" aria-hidden="true"><Star size={17} /></div>
             <strong>{branch.name}</strong>
             <span>{branch.address}</span>
-            <small>Leer reseñas reales <ArrowUpRight size={16} /></small>
+            <small>Ver reseñas en Google Maps <ArrowUpRight size={16} /></small>
           </a>
         ))}
       </div>
@@ -32,10 +33,10 @@ export default function Testimonials() {
               ? `${googleReviewSummary.rating}★ con ${googleReviewSummary.count} reseñas en Google`
               : "Revisa opiniones públicas antes de elegir."}
           </strong>
-          <span>La puntuación y el número de reseñas se consultan directamente en Google Maps.</span>
+          <span>Las opiniones y calificaciones pueden cambiar. Consulta la ficha de cada sucursal en Google Maps.</span>
         </div>
-        <a className="google-reviews-link" href={mapsUrl("DoctorCell Quito Ecuador reseñas")} target="_blank" rel="noopener noreferrer">
-          Ver reseñas en Google Maps <ArrowUpRight size={18} />
+        <a className="google-reviews-link" href="/sucursales/">
+          Elegir sucursal y ver opiniones <ArrowUpRight size={18} />
         </a>
       </div>
     </section>

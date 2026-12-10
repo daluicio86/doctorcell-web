@@ -75,10 +75,11 @@ sucursal elegida. Los eventos `repair_decision_complete` y
 
 ## Captura de leads
 
-El cotizador de la portada exige solo nombre, WhatsApp y falla, junto con una
-autorización explícita para registrar y gestionar la consulta y sus seguimientos.
-Marca, modelo y sucursal son opcionales; las fotos se envían directamente en
-WhatsApp. Primero confirma el registro mediante `POST /api/leads` y luego abre
+El cotizador de la portada exige nombre, WhatsApp, falla y autorización explícita
+para registrar y gestionar la consulta y sus seguimientos. Tipo de equipo, marca,
+modelo, sucursal, descripción y foto son opcionales y se agrupan en un panel
+plegable. La foto se selecciona localmente y se adjunta manualmente en WhatsApp.
+Primero confirma el registro mediante `POST /api/leads` y luego abre
 el chat. El nombre, contacto y falla quedan guardados aunque el visitante no
 envíe el mensaje de WhatsApp. Un fallo de registro conserva el formulario y
 permite reintentar; el mismo intento no crea leads duplicados. Los datos del
@@ -110,6 +111,11 @@ La captura del cotizador requiere el servidor Node (`npm start`) o que el hostin
 redirija `/api/leads` a ese servidor. Subir solo los archivos estáticos de `dist/`
 a IIS no habilita el registro. Una respuesta HTML del hosting nunca se muestra
 como registro exitoso.
+
+En desarrollo, `npm run dev` inicia Vite en el puerto 5173 y el API Node local en
+el 4174, con almacenamiento temporal y sin webhooks externos. Ejecuta
+`npm run verify:dev` para comprobar las rutas publicadas, el API y un registro de
+prueba aislado antes de entregar cambios.
 
 Variables opcionales:
 

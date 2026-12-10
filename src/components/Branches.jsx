@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Clock3, Landmark, MessageCircle, Navigation } from "lucide-react";
 import { branches } from "../data/siteData.js";
+import { branchMedia } from "../data/conversionContent.js";
 import { mapsUrl, whatsappUrl } from "../utils/whatsapp.js";
 import SectionHeading from "./SectionHeading.jsx";
 
@@ -8,8 +9,8 @@ export default function Branches() {
   const [activeBranch, setActiveBranch] = useState(0);
   const selected = branches[activeBranch];
   const mapSrc = useMemo(
-    () => `https://www.google.com/maps?q=${encodeURIComponent(`DoctorCell Quito ${selected.address} Quito Ecuador`)}&output=embed`,
-    [selected.address]
+    () => `https://www.google.com/maps?q=${selected.latitude},${selected.longitude}&z=17&output=embed`,
+    [selected.latitude, selected.longitude]
   );
 
   return (
@@ -50,7 +51,7 @@ export default function Branches() {
                 <Navigation size={15} />
                 Cómo llegar
               </a>
-              <a href={mapsUrl(`DoctorCell Quito ${address} reseñas`)} target="_blank" rel="noopener noreferrer">
+              <a href={branchMedia[slug]?.googleProfileUrl || mapsUrl(`DoctorCell Quito ${address} reseñas`)} target="_blank" rel="noopener noreferrer" data-analytics-event="reviews_click">
                 <ArrowUpRight size={15} />
                 Ver reseñas
               </a>

@@ -42,5 +42,5 @@ export function DocumentedRepairs() {
 
 export function VerifiedTestimonials() {
   const items = verifiedTestimonials.filter((item) => item.verified && item.sourceUrl?.startsWith('https://'));
-  return items.length ? <div className="documented-grid">{items.map((item) => <blockquote key={`${item.name}-${item.sourceUrl}`}><p>“{item.text}”</p><cite>{item.name} · {item.branch}</cite><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="reviews_click">Consultar reseña original</a></blockquote>)}</div> : null;
+  return items.length ? <div className="documented-grid">{items.map((item) => <blockquote key={`${item.name}-${item.sourceUrl}`}><p>“{item.text}”</p><p className="review-rating"><span role="img" aria-label={`${item.rating || 5} de 5 estrellas`}>★★★★★</span><small>Google Maps</small></p><cite>{item.name} · {item.branch}</cite><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="reviews_click">Consultar reseña original</a></blockquote>)}</div> : null;
 }
