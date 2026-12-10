@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doctorcell.com.ec/sitemap.xml
