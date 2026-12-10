@@ -28,6 +28,7 @@ import { Promotions, Prices, InformationPage, ServiceLanding, DocumentedRepairs 
 import { pageRegistry } from './data/pageRegistry.js';
 import { legalPages, servicePages } from './data/conversionContent.js';
 import { homeBusinessSchema } from './utils/pageMetadata.js';
+import { seasonalTheme } from './data/seasonalTheme.js';
 
 const pages = {
   "/": ["Reparación de celulares en Quito | Sigue a tu ritmo · DoctorCell", "Tu celular, tus planes. Cotiza pantallas, baterías, cámara y más por WhatsApp. Diagnóstico claro y precio autorizado por ti en cuatro sucursales de Quito."],
@@ -90,7 +91,7 @@ export default function App({ path }) {
   return (
     <>
       <Header />
-      <main id="main-content" className="futurist-home">
+      <main id="main-content" className={`futurist-home${seasonalTheme.enabled ? " holiday-enabled" : ""}`}>
         <Hero />
         <Promotions />
         <TechMarquee />

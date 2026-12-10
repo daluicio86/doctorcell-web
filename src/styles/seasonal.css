@@ -1,0 +1,46 @@
+/* A restrained holiday treatment that leaves the DoctorCell logo and core green CTA intact. */
+.site-header.holiday-enabled {
+  box-shadow: 0 1px 0 #c5a25e38;
+}
+
+.site-header.holiday-enabled .header-topline {
+  background: linear-gradient(100deg, #111b16 0%, #1b291e 58%, #29171b 100%);
+  border-bottom-color: #4b3a2b;
+}
+
+.site-header.holiday-enabled .holiday-greeting {
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid #c8a35f69;
+  border-radius: 999px;
+  color: #f0dcae;
+  background: linear-gradient(105deg, #25402b, #3b1c22);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.site-header.holiday-enabled .holiday-greeting svg {
+  flex: 0 0 auto;
+  color: #e3bf72;
+}
+
+.futurist-home.holiday-enabled .hero.hero-conversion.future-hero {
+  background-color: #080d0c;
+  background-image:
+    radial-gradient(ellipse at 82% 14%, #a9323b20, transparent 27%),
+    radial-gradient(ellipse at 12% 72%, #d0a45116, transparent 29%),
+    radial-gradient(ellipse at 76% 48%, #18362248, transparent 47%);
+}
+
+.futurist-home.holiday-enabled .hero.hero-conversion.future-hero::before {
+  opacity: .2;
+  background-image: radial-gradient(#e9d9b766 .65px, transparent .65px);
+  background-size: 38px 38px;
+}
+
+.futurist-home.holiday-enabled .hero-location {
+  border-color: #8e714048;
+}

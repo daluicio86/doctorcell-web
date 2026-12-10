@@ -1,6 +1,7 @@
-import { Clock3, Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Clock3, Mail, MapPin, Menu, MessageCircle, Phone, Snowflake, X } from "lucide-react";
 import React, { useRef, useState } from "react";
 import { contactInfo, navItems } from "../data/siteData.js";
+import { seasonalTheme } from "../data/seasonalTheme.js";
 import Brand from "./Brand.jsx";
 import { whatsappUrl } from "../utils/whatsapp.js";
 
@@ -16,12 +17,13 @@ export default function Header() {
   return (
     <>
     <a className="skip-link" href="#main-content">Saltar al contenido</a>
-    <header className="site-header" onKeyDown={(event) => {
+    <header className={`site-header${seasonalTheme.enabled ? " holiday-enabled" : ""}`} onKeyDown={(event) => {
       if (event.key === "Escape" && isOpen) { closeMenu(); menuButton.current?.focus(); }
     }}>
       <div className="header-topline">
         <div>
           <span className="branches-pulse"><MapPin size={14} /> 4 sucursales en Quito</span>
+          {seasonalTheme.enabled && <span className="holiday-greeting"><Snowflake size={13} aria-hidden="true" /> {seasonalTheme.greeting}</span>}
           <a href={`tel:${contactInfo.phoneHref}`}><Phone size={14} /> {contactInfo.phoneDisplay}</a>
           <a href={`mailto:${contactInfo.email}`}><Mail size={14} /> {contactInfo.email}</a>
           <span><Clock3 size={14} /> {contactInfo.hours}</span>
