@@ -11,3 +11,5 @@ http://doctorcell.com.ec/* https://doctorcell.com.ec/:splat 301!
 /courses/         /  301
 /terminos-rifa    /  301!
 /terminos-rifa/   /  301!
+/tienda           /  301!
+/tienda/*         /  301!

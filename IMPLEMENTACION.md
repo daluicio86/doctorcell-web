@@ -76,14 +76,14 @@ Los nuevos eventos no incluyen nombre, teléfono, descripción, foto ni referenc
 2. Razón social, identificación, domicilio legal, plazos de conservación, proveedores y textos aprobados de privacidad/términos/garantía; validar envíos, diagnóstico no reparable, respaldo, tarjetas, transferencias y demás pagos.
 3. Fotos reales de locales y casos antes/después autorizados, testimonios con fuente, puntuación y cantidad verificadas de reseñas.
 4. URLs/Place IDs exactos de perfiles Google de cada sede, numeración completa de los locales y coordenadas verificadas. Los enlaces actuales son búsquedas en Maps, no Place IDs confirmados. Para mostrar reseñas de Google en la web se requiere Places API, atribución de autor y enlace individual a la reseña; no guardar extractos estáticos.
-6. IDs reales de analítica y acceso a Search Console para inspeccionar las URLs publicadas. Configuración y prueba del proveedor de seguimiento con verificación de contacto.
-7. Revisar las afirmaciones comerciales anteriores conservadas, incluidas experiencia y campaña de entrega. No se añadieron reseñas, cifras, certificaciones ni promesas nuevas.
+5. IDs reales de analítica y acceso a Search Console para inspeccionar las URLs publicadas. Configuración y prueba del proveedor de seguimiento con verificación de contacto.
+6. Revisar las afirmaciones comerciales anteriores conservadas, incluidas experiencia y campaña de entrega. No se añadieron reseñas, cifras, certificaciones ni promesas nuevas.
 
 ## Verificaciones realizadas y plan antes de publicar
 
 Ejecutar, en orden: `npm test`, `npm run build`, `node scripts/verifyStaticSite.mjs`. La auditoría estática produce `verification/conversion-static-check.json`.
 
-Realizado: 33 pruebas automatizadas aprobadas; compilación de cliente y SSR; 37 HTML con un H1, metadata, JSON-LD legible y recursos/enlaces internos existentes; 34 URLs de sitemap resueltas, sin borradores ni rifa. Navegador a 1366 × 900, 390 × 844 y 360 × 800: portada, cotizador, filtros, catálogo, ficha de sucursal y demostración de seguimiento. En 360 × 800 los tres CTAs de portada terminan antes de 622 px. Se probó una consulta sintética contra almacenamiento local aislado; no se abrió su enlace de WhatsApp ni se enviaron mensajes. Se comprobó catálogo vacío por sede sin stock, restablecer sus 76 productos, apertura de ficha y cierre con Escape.
+Realizado en noviembre de 2026: 33 pruebas automatizadas aprobadas; compilación de cliente y SSR; 37 HTML con un H1, metadata, JSON-LD legible y recursos/enlaces internos existentes; 34 URLs de sitemap resueltas, sin borradores ni rifa. Navegador a 1366 × 900, 390 × 844 y 360 × 800: portada, cotizador, ficha de sucursal y demostración de seguimiento. En 360 × 800 los tres CTAs de portada terminan antes de 622 px. Se probó una consulta sintética contra almacenamiento local aislado; no se abrió su enlace de WhatsApp ni se enviaron mensajes. Este registro describe la versión previa a la actualización de diciembre de 2026.
 
 | Entorno | Prueba pendiente antes de publicación |
 | --- | --- |

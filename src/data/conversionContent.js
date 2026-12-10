@@ -44,19 +44,18 @@ export const verifiedTestimonials = [
     sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Shyris/@-0.1648464,-78.4791122,17z/data=!3m1!4b1!4m6!3m5!1s0x91d59b8af5d162a5:0x566023660a50dad0!8m2!3d-0.1648464!4d-78.4791122!16s%2Fg%2F11ldyqqzp4',
     verified: true
   },
-  {
-    name: 'Nery Altamirano', branch: 'Sucursal Vaca de Castro', branchSlug: 'prensa-vaca-de-castro', rating: 5,
-    text: 'Reparan bien los celulares.',
-    sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Vaca+de+Castro/@-0.1290939,-78.4937867,17z/data=!3m1!4b1!4m6!3m5!1s0x91d58547daa8e921:0x3057a0c050b314b!8m2!3d-0.1290939!4d-78.4937867!16s%2Fg%2F11vkdzdy_c',
-    verified: true
-  }
 ];
 export const repairCases = [];
 // { id, verified: true, authorized: true, before, after, device, fault,
 // solution, estimatedTime, warranty }. before/after: fotos propias en /images/social-proof/.
-export const branchMedia = Object.fromEntries(verifiedTestimonials
-  .filter((item) => item.branchSlug && item.sourceUrl)
-  .map(({ branchSlug, sourceUrl }) => [branchSlug, { googleProfileUrl: sourceUrl }]));
+export const branchMedia = {
+  ...Object.fromEntries(verifiedTestimonials
+    .filter((item) => item.branchSlug && item.sourceUrl)
+    .map(({ branchSlug, sourceUrl }) => [branchSlug, { googleProfileUrl: sourceUrl }])),
+  'prensa-vaca-de-castro': {
+    googleProfileUrl: 'https://www.google.com/maps/place/DoctorCell+Vaca+de+Castro/@-0.1290939,-78.4937867,17z/data=!3m1!4b1!4m6!3m5!1s0x91d58547daa8e921:0x3057a0c050b314b!8m2!3d-0.1290939!4d-78.4937867!16s%2Fg%2F11vkdzdy_c'
+  }
+};
 // Por slug: { photo: '/images/social-proof/local.webp', alt, fullAddress,
 // googleProfileUrl }. No usar coordenadas o numeraciones sin validación.
 

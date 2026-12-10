@@ -51,6 +51,9 @@ export default function App({ path }) {
   const route = (path || (typeof window === 'undefined' ? '/' : window.location.pathname)).replace(/\/+$/, '') || '/';
   useSiteMotion();
   useEffect(() => {
+    if (route.toLowerCase() === "/tienda" || route.toLowerCase().startsWith("/tienda/")) window.location.replace("/");
+  }, [route]);
+  useEffect(() => {
     if (route === "/") {
       const [title, description] = pages["/"];
       setPageMetadata({ title, description, path: "/", schema: homeBusinessSchema(branches) });
