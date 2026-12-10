@@ -15,13 +15,11 @@ import QuoteFinder from "./components/QuoteFinder.jsx";
 import RepairTracking from "./components/RepairTracking.jsx";
 import RepairDecision, { RepairDecisionTeaser } from "./components/RepairDecision.jsx";
 import Services from "./components/Services.jsx";
-import Store, { products } from "./components/Store.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 import TechMarquee from "./components/TechMarquee.jsx";
-import { EverydayUse, AccessoryEdit, ConfidenceLinks } from "./components/EverydayUse.jsx";
+import { EverydayUse, ConfidenceLinks } from "./components/EverydayUse.jsx";
 import useSiteMotion from "./hooks/useSiteMotion.js";
 import { branches } from "./data/siteData.js";
-import { SITE_ORIGIN } from "./data/siteConfig.js";
 import { setPageMetadata } from "./utils/pageMetadata.js";
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx';
 import { Promotions, Prices, InformationPage, ServiceLanding, DocumentedRepairs } from './components/ConversionPages.jsx';
@@ -32,7 +30,6 @@ import { seasonalTheme } from './data/seasonalTheme.js';
 
 const pages = {
   "/": ["Reparación de celulares en Quito | Sigue a tu ritmo · DoctorCell", "Tu celular, tus planes. Cotiza pantallas, baterías, cámara y más por WhatsApp. Diagnóstico claro y precio autorizado por ti en cuatro sucursales de Quito."],
-  "/tienda": ["Tienda de accesorios | DoctorCell Quito", "Estuches, audífonos, cables y cargadores con fotografías, precios y compatibilidad por modelo."],
   "/agendar": ["Solicitar una cita | DoctorCell Quito", "Solicita un horario de revisión en una de las cuatro sucursales DoctorCell de Quito."],
   "/seguimiento": ["Seguimiento de reparación | DoctorCell Quito", "Consulta el estado de una reparación DoctorCell mediante el número de orden."],
   "/sucursales": ["Sucursales DoctorCell en Quito", "Direcciones, horarios, rutas y contacto de las cuatro sucursales DoctorCell en Quito."],
@@ -47,21 +44,7 @@ function PageFrame({ children, pageRoute, schema }) {
     const [title, description] = pages[pageRoute] || [pageRegistry[pageRoute].title, pageRegistry[pageRoute].description];
     setPageMetadata({ title, description, path: pageRoute, schema });
   }, [pageRoute, serializedSchema]);
-  const themeClass = pageRoute === "/tienda" ? " future-store" : " future-utility";
-  return <><Header /><main id="main-content" className={`utility-page${themeClass}`}>{children}</main><Chatbot /><FloatingWhatsApp /><AnalyticsConsent /><Footer /></>;
-}
-
-function StorePage() {
-  const itemList = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Catálogo DoctorCell Quito",
-    itemListElement: products.slice(0, 40).map((product, index) => ({
-      "@type": "ListItem", position: index + 1,
-      item: { "@type": "Product", name: product.name, image: `${SITE_ORIGIN}${product.image}`, category: product.category, offers: { "@type": "Offer", priceCurrency: "USD", price: product.price.replace("$", "") } }
-    }))
-  };
-  return <PageFrame pageRoute="/tienda" schema={itemList}><Store standalone /></PageFrame>;
+  return <><Header /><main id="main-content" className="utility-page future-utility">{children}</main><Chatbot /><FloatingWhatsApp /><AnalyticsConsent /><Footer /></>;
 }
 
 export default function App({ path }) {
@@ -81,7 +64,6 @@ export default function App({ path }) {
   if (legalPages[route]) return <PageFrame pageRoute={route}><InformationPage path={route} /></PageFrame>;
   const service = servicePages.find((item) => route === `/servicios/${item.slug}`);
   if (service) return <PageFrame pageRoute={route}><ServiceLanding service={service} /></PageFrame>;
-  if (route === "/tienda") return <StorePage />;
   if (route === "/seguimiento") return <PageFrame pageRoute="/seguimiento"><h1 className="utility-heading">Seguimiento de reparación</h1><RepairTracking /></PageFrame>;
   if (route === "/agendar") return <PageFrame pageRoute="/agendar"><h1 className="utility-heading">Agendar revisión</h1><AppointmentBooking /></PageFrame>;
   if (route === "/sucursales") return <PageFrame pageRoute="/sucursales"><h1 className="utility-heading">Sucursales DoctorCell en Quito</h1><Branches /></PageFrame>;
@@ -103,7 +85,6 @@ export default function App({ path }) {
         <BeforeAfter />
         <Gallery />
         <DocumentedRepairs />
-        <AccessoryEdit products={products} />
         <Testimonials />
         <Branches />
         <FinalCta />

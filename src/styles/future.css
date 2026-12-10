@@ -266,7 +266,7 @@ section[id] { scroll-margin-top: 120px; }
 .chatbot-launcher.chatbot-launcher { height: 42px; color: #d5e9c3; background: #172213; border: 1px solid #557042; border-radius: 7px; box-shadow: 0 8px 25px #0005; font-size: 11px; font-weight: 500; }
 
 /* Secondary routes share the lab palette, with clear native form controls. */
-.future-utility, .future-store {
+.future-utility {
   --ink: var(--future-text);
   --muted: var(--future-muted);
   --line: var(--future-line);
@@ -275,9 +275,9 @@ section[id] { scroll-margin-top: 120px; }
   color: var(--future-text);
   background: radial-gradient(ellipse at 85% 0, #b7f76b08, transparent 50%), #080d0c;
 }
-.future-utility > .section, .future-store > .section { max-width: 1440px; margin-inline: auto; border-radius: 0; }
-.future-utility h1, .future-utility h2, .future-store h1, .future-store h2 { font-weight: 500; letter-spacing: -.055em; line-height: 1.08; }
-.future-utility .eyebrow, .future-store .eyebrow { color: #b7f76b; font: 500 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+.future-utility > .section { max-width: 1440px; margin-inline: auto; border-radius: 0; }
+.future-utility h1, .future-utility h2 { font-weight: 500; letter-spacing: -.055em; line-height: 1.08; }
+.future-utility .eyebrow { color: #b7f76b; font: 500 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .12em; }
 .future-utility .section-heading p:not(.eyebrow) { font-size: 15px; line-height: 1.8; }
 .future-utility .booking, .future-utility .faq, .future-utility .branches { background: transparent; }
 .future-utility .booking-benefits span, .future-utility .booking-form, .future-utility .faq-list details, .future-utility .tracking-card, .future-utility .branch-facts > span { color: #e3ecdb; border: 1px solid #33442c; border-radius: 12px; background: #111a13; box-shadow: none; }
@@ -304,37 +304,6 @@ section[id] { scroll-margin-top: 120px; }
 .future-utility .tracking-fallback p { font-size: 13px; }
 .future-utility .tracking-phone { color: #b7f76b; }
 .future-utility .tracking-fallback-icon { color: #b7f76b; background: #b7f76b0e; border: 1px solid #435d2f; }
-.future-store .store { background: transparent; }
-.future-store .store::before { opacity: .15; }
-.future-store .store-heading h1 em, .future-store .store-heading h2 em { color: #b7f76b; background: none; -webkit-text-fill-color: currentColor; }
-.future-store .store-heading .eyebrow, .future-store .store-trust span { color: #bbd2a8; border-color: #354a2c; background: #b7f76b05; box-shadow: none; }
-.future-store .store-heading > div > p:last-of-type { color: #a0afa6; font-size: 16px; }
-.future-store .store-cart-button, .future-store .store-toolbar, .future-store .product-card { color: #e5eedf; border-color: #33442c; border-radius: 12px; background: #111a13; box-shadow: none; }
-.future-store .store-cart-button small { color: #a0afa6; }
-.future-store .store-cart-button b { color: #17220e; background: #b7f76b; }
-.future-store .store-search input { color: #e4efda; }
-.future-store .store-selectors label { color: #acbf9c; }
-.future-store .store-selectors select { color-scheme: dark; color: #e0edd2; border-color: #3b4f2f; background: #0b120d; }
-.future-store .product-card:hover { border-color: #789c4f; box-shadow: 0 15px 35px #0003; }
-.future-store .product-copy small, .future-store .product-price, .future-store .product-copy p svg { color: #b7f76b; }
-.future-store .product-copy h3 { font-size: 17px; font-weight: 500; }
-.future-store .product-type, .future-store .product-stock { color: #adbf9b; }
-.future-store .product-type { background: #b7f76b0a; }
-.future-store .product-copy button { color: #c2d7ad; border-color: #435a32; background: #b7f76b04; font-size: 12px; font-weight: 500; }
-.future-store .product-copy button.is-added { color: #d6f9b2; border-color: #7a9c50; background: #b7f76b12; }
-.future-store .product-buy { color: #17220e; border-color: #b7f76b; border-radius: 7px; background: #b7f76b; box-shadow: none; font-size: 12px; }
-.future-store .product-buy > svg:last-child { color: #17220e; background: #92c94f; }
-.future-store .store-help { border-color: #435932; background: #172211; box-shadow: none; }
-.future-store .store-help h2 { font-size: clamp(30px, 3.5vw, 44px); }
-.future-store .store-help-intro > p:not(.eyebrow), .future-store .store-faq p { color: #afbea4; }
-.future-store .cart-panel, .future-store .zoom-info { color: #e5efdb; background: #111a13; }
-.future-store .cart-header button, .future-store .quantity button { color: #c8e2b1; border-color: #3e5630; background: #1c2916; }
-.future-store .cart-empty strong { color: #d9ebc9; }
-.future-store .cart-empty, .future-store .zoom-info .zoom-rating, .future-store .zoom-reassurance { color: #a0afa6; }
-.future-store .zoom-info > strong, .future-store .zoom-price { color: #e0efcf; }
-.future-store .zoom-benefits > span { color: #c4d8b2; border-color: #415833; background: #172311; }
-.future-store .zoom-benefits b { color: #c4d8b2; }
-
 /* Entry motion never blocks content when reduced motion is requested. */
 .futurist-home .motion-ready.motion-ready { transition: opacity .7s ease var(--reveal-delay, 0ms), translate .7s cubic-bezier(.2,.6,.2,1) var(--reveal-delay, 0ms), border-color .3s, transform .3s; }
 .motion-ready { opacity: 0; translate: 0 22px; }
@@ -473,12 +442,6 @@ section[id] { scroll-margin-top: 120px; }
 /* Mobile-first refinement: one primary action, readable copy and a shorter route to a quote. */
 .site-nav a { min-height: 48px; font-size: 14px; }
 .site-nav .nav-cta { min-height: 48px; font-size: 14px; margin-left: 10px; }
-.site-nav .nav-store,
-.site-nav .nav-store:hover,
-.site-nav .nav-store[aria-current="page"] { justify-content: flex-start; min-height: 48px; margin-block: 0; color: #b1bcb5; background: transparent; box-shadow: none; transform: none; }
-.site-nav .nav-store::before { display: none; }
-.site-nav .nav-store:hover,
-.site-nav .nav-store[aria-current="page"] { color: #d6f9b2; background: #ffffff06; }
 .menu-button { width: 48px; height: 48px; flex: none; }
 .hero.hero-conversion.future-hero { min-height: 650px; padding-block: 40px 48px; }
 .hero-conversion.future-hero h1 { font-size: clamp(48px, 5.2vw, 72px); letter-spacing: -.055em; }

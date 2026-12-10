@@ -46,7 +46,7 @@ export const verifiedTestimonials = [
   },
   {
     name: 'Nery Altamirano', branch: 'Sucursal Vaca de Castro', branchSlug: 'prensa-vaca-de-castro', rating: 5,
-    text: 'Tienen mucha variedad de productos y reparan bien los celulares',
+    text: 'Reparan bien los celulares.',
     sourceUrl: 'https://www.google.com/maps/place/DoctorCell+Vaca+de+Castro/@-0.1290939,-78.4937867,17z/data=!3m1!4b1!4m6!3m5!1s0x91d58547daa8e921:0x3057a0c050b314b!8m2!3d-0.1290939!4d-78.4937867!16s%2Fg%2F11vkdzdy_c',
     verified: true
   }
@@ -68,7 +68,7 @@ export const faqItems = [
   ['¿Hacen respaldo de información?', 'Solicita y confirma el alcance del respaldo antes de entregar tu equipo. La recuperación o conservación de datos requiere evaluar el caso.'],
   ['¿Qué pasa si el equipo no se puede reparar?', 'Confirma previamente las condiciones del diagnóstico, sus posibles costos y la devolución del equipo.'],
   ['¿Necesito cita previa?', 'Puedes solicitar una revisión en /agendar/. La sucursal debe confirmar la disponibilidad; enviar la solicitud no reserva automáticamente un turno.'],
-  ['¿Aceptan tarjetas o transferencias?', 'Confirma los medios de pago habilitados con la sucursal antes de comprar o autorizar el servicio. La web no procesa pagos.'],
+  ['¿Aceptan tarjetas o transferencias?', 'Confirma los medios de pago habilitados con la sucursal antes de autorizar el servicio. La web no procesa pagos.'],
   ['¿Cuánto cuesta reparar una pantalla en Quito?', 'Depende de la marca, modelo, repuesto y diagnóstico. Usa el cotizador o consulta los precios orientativos; el valor final requiere confirmación.'],
   ['¿Qué hago si mi celular se mojó?', 'Evita cargarlo y solicita una evaluación técnica. Comunica qué líquido lo afectó y cuándo ocurrió para orientar la revisión.']
 ];
@@ -89,7 +89,6 @@ export const legalPages = {
     sections: [
       ['Cotizaciones y citas', 'Los precios orientativos no constituyen una oferta definitiva. Repuesto, alcance, tiempo y precio requieren diagnóstico y autorización. Las solicitudes de cita requieren confirmación de la sucursal.'],
       ['Recepción y autorización', 'Pendiente de validar: registro del estado del equipo, presupuesto, costo del diagnóstico, aprobación del cliente y condiciones de custodia y entrega.'],
-      ['Catálogo y pagos', 'El catálogo permite consultar productos por WhatsApp; no cobra en la web. Confirma compatibilidad, disponibilidad por sucursal, precio final y condiciones de entrega. Pendiente: medios de pago y devoluciones.'],
       ['Datos y responsabilidad', 'Pendiente de validar: respaldo de información, equipos con intervenciones anteriores, cancelaciones, equipos no retirados y procedimiento de reclamos. Consulta también la política de privacidad y la página de garantía.']
     ]
   },

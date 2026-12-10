@@ -9,18 +9,18 @@ valide el contacto; configurar solo la URL mantiene la consulta asistida.
 
 ## Home comercial
 
-La portada está orientada a clientes de 18–35 años con el mensaje «Tu celular.
-Tus planes. Sigue a tu ritmo.». `EverydayUse.jsx` conecta las reparaciones con
-estudio, trabajo y creación de contenido; `everyday.css` adapta esas secciones
-a móvil y escritorio, conservando la identidad oscura y verde de DoctorCell.
+La portada conecta las reparaciones con estudio, trabajo y creación de contenido;
+`everyday.css` adapta esas secciones a móvil y escritorio. En temporada navideña,
+el mensaje principal y los detalles visuales adoptan tonos de pino, rojo y dorado,
+conservando la identidad de DoctorCell.
 Los accesos por falla abren WhatsApp con contexto y registran su ubicación
 con la analítica existente, solo con consentimiento. El cotizador ofrece
 también acceso directo al chat, sin exigir completar el formulario.
 
-La portada destaca tres accesorios del catálogo y enlaza a su tienda. Los
-precios detallados siguen disponibles en `/precios/`; se sustituyó la tabla
-general de la home por contenido que ayuda a elegir y consultar. Las fotos
-reales y los casos siguen sujetos a los campos de autorización existentes.
+La tienda y el catálogo de productos se retiraron. Los precios de reparaciones
+siguen disponibles en `/precios/`; la portada ayuda a elegir una revisión y
+consultar. Las fotos reales y los casos siguen sujetos a los campos de
+autorización existentes.
 No se añadieron descuentos, plazos ni garantías comerciales sin validar.
 
 El diseño de laboratorio digital está en `src/styles/future.css`, cargado después
@@ -28,7 +28,7 @@ de los estilos base. La portada incluye un teléfono construido con CSS, luz
 animada y una franja continua de marcas. `useSiteMotion` añade entradas al
 desplazarse e iluminación de las tarjetas con el puntero; respeta
 `prefers-reduced-motion` y pausa la escena cuando sale de pantalla. Las rutas de
-citas, seguimiento, sucursales y tienda comparten la paleta oscura.
+citas, seguimiento y sucursales comparten la paleta oscura.
 
 `npm run build` compila el cliente y una entrada de renderizado React en
 `.prerender/`; el generador incorpora el contenido completo de la home en
@@ -48,7 +48,6 @@ La promoción finalizada el 31 de octubre de 2026 fue retirada de la portada,
 los avisos emergentes y el sitemap. La antigua ruta `/terminos-rifa/` redirige
 al inicio en IIS, Netlify y el servidor Node.
 
-Las imágenes del catálogo se sirven en WebP; se conservan los originales.
 No se publican precios nuevos por modelo ni cifras de reseñas sin confirmación.
 `googleReviewSummary` en `src/data/siteData.js` admite `rating` y `count` verificados.
 

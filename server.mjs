@@ -10,7 +10,7 @@ import { canonicalRedirect } from "./server/canonicalRedirect.js";
 
 const PORT = Number(process.env.PORT || 4173);
 const DIST = resolve(process.env.DOCTORCELL_STATIC_DIR || "dist");
-const publicRoots = new Set(["assets", "images", "agendar", "conviene-reparar", "guias", "preguntas", "seguimiento", "sucursales", "tienda", 'cotizar', 'precios', 'preguntas-frecuentes', 'sobre-nosotros', 'servicios', 'politica-privacidad', 'terminos-y-condiciones', 'garantia']);
+const publicRoots = new Set(["assets", "images", "agendar", "conviene-reparar", "guias", "preguntas", "seguimiento", "sucursales", 'cotizar', 'precios', 'preguntas-frecuentes', 'sobre-nosotros', 'servicios', 'politica-privacidad', 'terminos-y-condiciones', 'garantia']);
 const publicFiles = new Set(["index.html", "favicon.ico", "logo.jpg", "logo.png", "logo1.jpg", "robots.txt", "sitemap.xml"]);
 const types = { ".css": "text/css", ".html": "text/html", ".ico": "image/x-icon", ".jpg": "image/jpeg", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain", ".webp": "image/webp", ".xml": "application/xml" };
 const retiredPaths = new Set(["/lead-generation", "/lead-generation/", "/cursos", "/cursos/", "/curso", "/curso/", "/courses", "/courses/", "/terminos-rifa", "/terminos-rifa/"]);
@@ -89,7 +89,7 @@ createServer((request, response) => {
     return void response.end();
   }
   const pathname = new URL(request.url, "http://localhost").pathname.toLowerCase();
-  if (retiredPaths.has(pathname)) {
+  if (retiredPaths.has(pathname) || pathname === "/tienda" || pathname.startsWith("/tienda/")) {
     response.writeHead(301, { location: "/", "cache-control": "public, max-age=86400" });
     return void response.end();
   }

@@ -6,7 +6,9 @@ Implementación en el repositorio local. No se publicó ni se modificó el hosti
 
 Se revisaron la portada pública, el proyecto, los formularios, las integraciones, las rutas y el sitemap local. El sitio usa React 19, Vite 7, CSS existente, generación estática y un servidor Node. No se encontró un CMS ni un panel editorial. El sitemap y robots remotos no pudieron leerse con la herramienta web; la auditoría de esas rutas se hizo sobre los archivos del proyecto. No se accedió a Search Console, Analytics ni a Google Business Profile.
 
-Ya estaban implementados el retiro de la rifa, la redirección 301 de `/terminos-rifa/`, citas por WhatsApp, catálogo, registro de consultas, reseñas enlazadas y guías. Se conservaron las URLs anteriores, el estilo oscuro y verde, las imágenes y las funciones. Los datos de contacto y horarios confirmados se siguen tomando de `businessInfo.js`.
+Ya estaban implementados el retiro de la rifa, la redirección 301 de `/terminos-rifa/`, citas por WhatsApp, registro de consultas, reseñas enlazadas y guías. Los datos de contacto y horarios confirmados se siguen tomando de `businessInfo.js`.
+
+Actualización del 10 de diciembre de 2026: se retiraron la tienda, el catálogo, el carrito, sus imágenes y enlaces. `/tienda/` redirige al inicio y ya no forma parte del sitemap. La portada presenta un mensaje y una paleta navideños mientras `seasonalTheme.enabled` esté activo.
 
 ## Cambios y descripción de las secciones
 
@@ -19,9 +21,8 @@ Ya estaban implementados el retiro de la rifa, la redirección 301 de `/terminos
 - Sucursales: dirección disponible con ciudad/provincia/país, mapas existentes, reseñas, contacto, horario, servicios para consultar, enlaces cruzados y cita con sucursal preseleccionada. Las fotografías se muestran al proporcionar material propio autorizado. No se inventaron números de local ni coordenadas nuevas.
 - SEO: seis páginas de servicio diferentes en `/servicios/`, nueva guía MacBook, títulos/descripciones/canonical, FAQPage, BreadcrumbList, Organization, LocalBusiness y Service. No se usa `RepairService`, que no se necesita para describir el servicio. Las coordenadas existentes no entran al JSON-LD hasta validar `geoVerified`.
 - Renderizado: todas las rutas React incluidas en el generador ahora entregan el contenido completo en HTML; antes las secundarias solo tenían un texto de respaldo. Se conservan las guías y el sitemap incorpora automáticamente las nuevas páginas publicables.
-- Catálogo: conserva sus 76 productos, fotos, precios y pedido por WhatsApp. Añade tipo de producto y disponibilidad por sucursal, campos de garantía e inventario editables; elimina la disponibilidad afirmada para todos. Conserva los precios comerciales anteriores; su validación sigue pendiente. No se añadieron pagos ni checkout.
 - Seguimiento: consulta con orden y contacto mediante POST. Solo se habilita con un proveedor que verifique ambos datos. Devuelve únicamente un estado permitido, sin devolver nombres, contactos ni mensajes privados del proveedor. Tiene timeout, respuesta privada sin caché y límite de intentos por conexión. Sin integración mantiene WhatsApp y una demostración local expresamente identificada.
-- Accesibilidad: enlace para saltar al contenido, foco visible, controles amplios, etiquetas, errores asociados, un H1 por página y foco al confirmar una consulta. Fichas y pedido del catálogo mantienen el foco dentro del diálogo y cierran con Escape. Imágenes del catálogo con dimensiones y carga diferida. No se añadieron dependencias.
+- Accesibilidad: enlace para saltar al contenido, foco visible, controles amplios, etiquetas, errores asociados, un H1 por página y foco al confirmar una consulta. Los diálogos conservan el foco y cierran con Escape. No se añadieron dependencias.
 
 ## Actualización de contenido
 
@@ -36,7 +37,6 @@ Editar `src/data/conversionContent.js` y ejecutar `npm run build`.
 | Locales | `branchMedia[slug]` | Dirección completa confirmada, `googleProfileUrl`, foto y alt. Imágenes en `public/images/social-proof/`. |
 | FAQ y textos legales | `faqItems`, `legalPages` | Aprobar condiciones antes de quitar el marcador de borrador. Cambiar `draft` a `false` solo al aprobar; el build permite entonces indexación e inclusión en sitemap. |
 | Puntuación de Google | `googleReviewSummary` en `siteData.js` | Solo `rating` y `count` comprobados; hoy permanece null. Conservar evidencia y fecha de consulta. |
-| Stock/garantía de catálogo | `src/data/catalogOverrides.js` | Por id: `availableBranches: null` = consultar, `[]` = sin stock confirmado, array de slugs = disponibilidad confirmada. `warranty` debe ser un texto aprobado. |
 | Contacto y horarios | `businessInfo.js` | Fuente compartida por páginas y datos estructurados. |
 
 Las imágenes añadidas deben ser WebP, tener dimensiones razonables y contar con autorización. La galería anterior `galleryItems` se conserva para fotos generales del negocio. Una actualización de inventario o contenido requiere recompilar y desplegar; no hay edición remota desde un CMS. La expiración de promociones se evalúa al renderizar: programar un rebuild al vencer para mantener actualizado también el HTML estático sin JavaScript.
@@ -76,9 +76,8 @@ Los nuevos eventos no incluyen nombre, teléfono, descripción, foto ni referenc
 2. Razón social, identificación, domicilio legal, plazos de conservación, proveedores y textos aprobados de privacidad/términos/garantía; validar envíos, diagnóstico no reparable, respaldo, tarjetas, transferencias y demás pagos.
 3. Fotos reales de locales y casos antes/después autorizados, testimonios con fuente, puntuación y cantidad verificadas de reseñas.
 4. URLs/Place IDs exactos de perfiles Google de cada sede, numeración completa de los locales y coordenadas verificadas. Los enlaces actuales son búsquedas en Maps, no Place IDs confirmados. Para mostrar reseñas de Google en la web se requiere Places API, atribución de autor y enlace individual a la reseña; no guardar extractos estáticos.
-5. Disponibilidad y garantía del inventario por sucursal. Se conservan categorías con productos existentes; pantallas, baterías y protectores pueden añadirse con fichas/fotos reales, sin inventar stock.
 6. IDs reales de analítica y acceso a Search Console para inspeccionar las URLs publicadas. Configuración y prueba del proveedor de seguimiento con verificación de contacto.
-7. Revisar las afirmaciones comerciales anteriores conservadas, incluidas experiencia, catálogo y campaña de entrega. No se añadieron reseñas, cifras, certificaciones ni promesas nuevas.
+7. Revisar las afirmaciones comerciales anteriores conservadas, incluidas experiencia y campaña de entrega. No se añadieron reseñas, cifras, certificaciones ni promesas nuevas.
 
 ## Verificaciones realizadas y plan antes de publicar
 

@@ -34,11 +34,3 @@ export function ConfidenceLinks() {
   </section>;
 }
 
-export function AccessoryEdit({ products }) {
-  // Reuse the catalog's names and images; availability is confirmed in the chat.
-  const selection = [20, 52, 64].map((id) => products.find((item) => item.id === id)).filter(Boolean);
-  return <section className="section accessory-edit" aria-labelledby="accessory-title">
-    <div className="accessory-intro"><p className="eyebrow">PROTÉGELO. PERSONALÍZALO. DISFRÚTALO.</p><h2 id="accessory-title">Tu celular también<br />tiene tu estilo.</h2><p>Estuches con color, audífonos para tu playlist y cargadores para tu rutina. Explora el catálogo y consulta compatibilidad para tu equipo.</p><a className="accessory-store-link" href="/tienda/">Explorar accesorios<ArrowUpRight size={20} aria-hidden="true" /></a><small>Modelo, color y disponibilidad se confirman antes de comprar.</small></div>
-    <div className="accessory-selection">{selection.map((product) => <a className="accessory-pick" key={product.id} href={whatsappUrl(`Hola DoctorCell Quito, me interesa ${product.name}${product.category === 'Estuches' ? ` para ${product.model}` : ''}. ¿Me confirman compatibilidad, colores, precio final y disponibilidad?`)} target="_blank" rel="noopener noreferrer" data-analytics-placement="home_accessory"><div className="accessory-image"><img src={product.image} alt={product.name} loading="lazy" width="400" height="400" /><span><ArrowUpRight size={20} aria-hidden="true" /></span></div><small>{product.category === 'Estuches' ? product.model : product.category}</small><h3>{product.name}</h3><span className="accessory-inquire">Consultar por WhatsApp</span></a>)}</div>
-  </section>;
-}

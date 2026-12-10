@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight, BatteryCharging, Camera, Cpu, MessageCircle, ScanLine, ShieldCheck, Smartphone, Sparkles } from "lucide-react";
 import ButtonLink from "./ButtonLink.jsx";
 import { whatsappUrl } from "../utils/whatsapp.js";
+import { seasonalTheme } from "../data/seasonalTheme.js";
 
 const quoteUrl = whatsappUrl("Hola DoctorCell, necesito reparar mi [marca] [modelo]. La falla es: [describir falla]. Prefiero la sucursal de [sucursal].");
 
@@ -23,8 +24,8 @@ function DeviceScene() {
             <div className="device-aurora" />
             <div className="device-screen-content">
               <span className="device-symbol"><Sparkles size={38} strokeWidth={1.3} /></span>
-              <small>TUS PLANES SIGUEN</small>
-              <strong>Estudia.<br />Trabaja.<br />Crea.</strong>
+              <small>{seasonalTheme.enabled ? "UNA NAVIDAD CONECTADA" : "TUS PLANES SIGUEN"}</small>
+              <strong>{seasonalTheme.enabled ? <>Comparte.<br />Celebra.<br />Conecta.</> : <>Estudia.<br />Trabaja.<br />Crea.</>}</strong>
               <span className="device-screen-divider" />
               <span className="device-screen-signature">DoctorCell <span>®</span></span>
             </div>
@@ -47,9 +48,9 @@ export default function Hero() {
       <div className="hero-ambient ambient-two" aria-hidden="true" />
       <div className="hero-content">
         <a className="hero-location" href="/sucursales"><span className="live-dot" /> QUITO, ECUADOR <span className="location-separator">/</span> 4 SUCURSALES <ArrowUpRight size={14} /></a>
-        <p className="eyebrow">REPARACIÓN DE CELULARES EN QUITO</p>
-        <h1 id="hero-title">Tu celular.<br />Tus planes.<br /><em>Sigue a tu ritmo.</em></h1>
-        <p className="hero-copy">Clases, trabajo, fotos y ese próximo plan. Te ayudamos a volver a lo tuyo con <strong>diagnóstico claro y un precio que tú autorizas.</strong></p>
+        <p className="eyebrow">{seasonalTheme.enabled ? "NAVIDAD CONECTADA · REPARACIÓN EN QUITO" : "REPARACIÓN DE CELULARES EN QUITO"}</p>
+        <h1 id="hero-title">{seasonalTheme.enabled ? <>Que esta Navidad<br />te encuentre<br /><em>conectado.</em></> : <>Tu celular.<br />Tus planes.<br /><em>Sigue a tu ritmo.</em></>}</h1>
+        <p className="hero-copy">{seasonalTheme.enabled ? <>Estas fiestas, vuelve a conectar con lo que importa. Revisamos tu equipo con <strong>diagnóstico claro y un precio que tú autorizas.</strong></> : <>Clases, trabajo, fotos y ese próximo plan. Te ayudamos a volver a lo tuyo con <strong>diagnóstico claro y un precio que tú autorizas.</strong></>}</p>
         <div className="hero-actions">
           <ButtonLink href={quoteUrl} icon={MessageCircle} target="_blank" rel="noopener noreferrer" data-analytics-placement="hero">Cotizar por WhatsApp <ArrowUpRight size={17} /></ButtonLink>
           <ButtonLink href="#servicios" variant="ghost">Ver qué necesita mi celular</ButtonLink>

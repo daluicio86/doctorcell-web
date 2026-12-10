@@ -9,7 +9,6 @@
 .header-main { max-width: 1760px; min-height: 68px; }
 .header-main .brand { transform: scale(.82); transform-origin: left center; }
 .site-nav a:hover { color: var(--clinic-green-dark); background: #f0f8eb; }
-.site-nav .nav-store { background: linear-gradient(135deg,#397f2c,#70c83b); }
 .site-nav .nav-cta { background: var(--clinic-navy); }
 
 .hero.hero-conversion {
@@ -79,9 +78,6 @@
   .mobile-dock a { min-height:54px; border-radius:13px; }
   .mobile-dock a.is-active { color:#fff; background:linear-gradient(135deg,#397f2c,#70c83b); box-shadow:0 8px 20px rgba(63,152,42,.24); }
   .chatbot-launcher { display:none; }
-  .store-model-fab { display:none; }
-  .store-heading h1 br,.store-heading h2 br { display:block; }
-  .store-heading h1,.store-heading h2 { line-height:1.03; }
   .branch-detail { width:min(100% - 28px,680px); padding:42px 0; }
   .branch-detail h1 { font-size:43px; }
   .branch-detail-actions { align-items:stretch; flex-direction:column; }

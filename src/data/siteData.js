@@ -11,7 +11,6 @@ import {
   MonitorSmartphone,
   Phone,
   ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Sparkles,
   TabletSmartphone,
@@ -146,37 +145,6 @@ export const serviceProcessItems = [
   { label: "Repuestos de calidad", icon: ShieldCheck },
   { label: "Pruebas antes de entregar", icon: Sparkles },
   { label: "Atención personalizada", icon: MessageCircle }
-];
-
-export const accessories = [
-  {
-    icon: Zap,
-    title: "Cargadores rápidos",
-    text: "Potencia estable para uso diario.",
-    artClass: "art-blue",
-    keywords: "cargador iPhone Samsung tipo C USB-C adaptador fuente"
-  },
-  {
-    icon: Headphones,
-    title: "AirPods y audífonos",
-    text: "Audio inalámbrico para llamadas y música.",
-    artClass: "art-green",
-    keywords: "audífonos bluetooth manos libres iPhone Android"
-  },
-  {
-    icon: Cable,
-    title: "Cables resistentes",
-    text: "Carga y datos para iPhone, USB-C y micro USB.",
-    artClass: "art-amber",
-    keywords: "cable iPhone lightning tipo C USB-C micro USB"
-  },
-  {
-    icon: ShoppingBag,
-    title: "Micas y protectores",
-    text: "Protección precisa para pantalla y cámara.",
-    artClass: "art-violet",
-    keywords: "mica Samsung iPhone protector estuche antichoque vidrio cámara"
-  }
 ];
 
 export const testimonials = [
